@@ -1,35 +1,40 @@
 # Highway Asset & Adoption Tracker
 
-A small, real GIS + Python project you can run today and grow into an ArcGIS portfolio piece.
+One of my first hands-on ArcGIS projects — built recently to move from my QGIS / SQL / Power BI background into the Esri ecosystem. A small end-to-end GIS + Python workflow that scores highway assets by condition, finds clustered problem areas, and publishes the data to ArcGIS Online as a hosted feature layer, automated from Python.
 
-## What's in here
-- `highway_tracker.py` — the script (read the comments; they explain each step)
-- `sample_highway_assets.csv` — 15 made-up Gloucestershire highway assets to play with
+Sample data, but the workflow mirrors the real highway-asset work I did on contract with a county council.
 
-## Run it (first time)
-Open a terminal / PowerShell in this folder, then:
+## What it does
+- Loads highway assets (drainage, culverts, signs, barriers, lighting) with pandas
+- Reprojects coordinates to the British National Grid (EPSG:27700) with pyproj, so distances are in true metres
+- Buffers poor-condition assets by 100 m with shapely and flags nearby assets as clusters
+- Builds an interactive web map with folium
+- Publishes the assets to ArcGIS Online as a hosted feature layer using the ArcGIS API for Python
 
-```
-pip install pandas pyproj shapely folium
-python highway_tracker.py
-```
+## A few insights from the sample run
+- 5 of 15 assets (33%) scored Poor — roughly a third of the network needs attention first
+- Every Poor asset fell within 100 m of another flagged asset, so the problems cluster: inspecting by cluster beats checking assets one by one
+- Working in metres (British National Grid) rather than raw lat/lon is what makes the 100 m buffers trustworthy
+- Automating the publish step means the same layer rebuilds in seconds when the data changes — the real advantage over clicking through a GUI
 
-It prints a summary, flags clustered problem areas, and creates
-`highway_tracker_map.html`. Double-click that file to see your interactive map.
+## Tech
+Python, pandas, pyproj, shapely, folium, ArcGIS API for Python
 
-## What it teaches
-- Reading and summarising data (your Excel/SQL skills, in Python)
-- A genuine GIS step: converting lat/lon to the British National Grid (metres),
-  buffering poor-condition assets by 100 m, and finding nearby assets
-- Building an interactive web map with colour-coded condition
+## Run it
+Milestone 1 — analysis and interactive map:
 
-## Make it yours (learn by editing)
-- Change `BUFFER_M = 100` to 250 and re-run — see how the flagged list grows.
-- Swap the colours, or colour by `adoption_status` instead of `condition`.
-- Replace the sample CSV with your own columns.
+    pip install pandas pyproj shapely folium
+    python highway_tracker.py
 
-## Milestone 2 — the ArcGIS part (next)
-Once your **ArcGIS Location Platform API key** is ready, we'll add a step that
-publishes these assets as a **hosted feature layer** in your ArcGIS portal and
-builds an ArcGIS web map from Python — the Esri-branded result employers look for.
-Keep the key private (it goes in its own config file, never pasted into chat).
+Milestone 2 — publish to ArcGIS Online:
+
+    pip install arcgis
+    python highway_tracker_arcgis.py
+
+The ArcGIS step reads your API key from a local arcgis_key.txt file, which is kept out of this repo.
+
+## Note
+Built with sample / synthetic data for demonstration; the workflow mirrors real council highway-asset management.
+
+## About me
+GIS & Data Analyst — MSc Data Science. Background in QGIS, SQL, Power BI and Python; building out the ArcGIS / Esri side of my toolkit through projects like this one.
