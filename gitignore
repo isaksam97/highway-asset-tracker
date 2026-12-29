@@ -1,0 +1,12 @@
+# NEVER commit your ArcGIS API key
+arcgis_key.txt
+*.key
+.env
+
+# Python
+__pycache__/
+*.pyc
+
+# OS
+.DS_Store
+Thumbs.db

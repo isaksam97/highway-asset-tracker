@@ -1,0 +1,16 @@
+asset_id,asset_name,district,asset_type,condition,adoption_status,lat,lon
+HA-001,Bath Road Gully 12,Cheltenham,Drainage Gully,Poor,Adopted,51.8884,-2.0760
+HA-002,Prestbury Culvert N,Cheltenham,Culvert,Fair,Adopted,51.9075,-2.0588
+HA-003,London Rd Barrier,Gloucester,Safety Barrier,Good,Adopted,51.8642,-2.2210
+HA-004,Quedgeley Sign Post 7,Gloucester,Road Sign,Poor,Unadopted,51.8300,-2.2770
+HA-005,Stroud High St Light,Stroud,Street Light,Fair,Adopted,51.7447,-2.2170
+HA-006,Nailsworth Gully 3,Stroud,Drainage Gully,Good,Adopted,51.6950,-2.2220
+HA-007,Cirencester Culvert E,Cotswold,Culvert,Poor,Pending,51.7190,-1.9680
+HA-008,Fairford Barrier 2,Cotswold,Safety Barrier,Fair,Adopted,51.7090,-1.7830
+HA-009,Tewkesbury Abbey Sign,Tewkesbury,Road Sign,Good,Adopted,51.9910,-2.1600
+HA-010,Bishops Cleeve Gully,Tewkesbury,Drainage Gully,Poor,Unadopted,51.9460,-2.0640
+HA-011,Coleford High St Light,Forest of Dean,Street Light,Fair,Adopted,51.7920,-2.6160
+HA-012,Cinderford Culvert S,Forest of Dean,Culvert,Good,Adopted,51.8230,-2.4990
+HA-013,Charlton Kings Barrier,Cheltenham,Safety Barrier,Poor,Pending,51.8870,-2.0470
+HA-014,Hucclecote Sign 4,Gloucester,Road Sign,Fair,Adopted,51.8560,-2.1870
+HA-015,Dursley Market Gully,Stroud,Drainage Gully,Good,Adopted,51.6830,-2.3560

@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_465b0ec0526e7484415990a2506365ed {
+                    position: relative;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>/*
+ * Glyphicons Halflings -- the icon font used by folium's default Awesome Markers
+ * (Icon(prefix="glyphicon")). Extracted from Bootstrap 3's glyphicon rules only.
+ *
+ * folium previously loaded netdna's bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:'Glyphicons Halflings';src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot');src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff') format('woff'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf') format('truetype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular') format('svg');}.glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:"\2a";}
+.glyphicon-plus:before{content:"\2b";}
+.glyphicon-euro:before{content:"\20ac";}
+.glyphicon-minus:before{content:"\2212";}
+.glyphicon-cloud:before{content:"\2601";}
+.glyphicon-envelope:before{content:"\2709";}
+.glyphicon-pencil:before{content:"\270f";}
+.glyphicon-glass:before{content:"\e001";}
+.glyphicon-music:before{content:"\e002";}
+.glyphicon-search:before{content:"\e003";}
+.glyphicon-heart:before{content:"\e005";}
+.glyphicon-star:before{content:"\e006";}
+.glyphicon-star-empty:before{content:"\e007";}
+.glyphicon-user:before{content:"\e008";}
+.glyphicon-film:before{content:"\e009";}
+.glyphicon-th-large:before{content:"\e010";}
+.glyphicon-th:before{content:"\e011";}
+.glyphicon-th-list:before{content:"\e012";}
+.glyphicon-ok:before{content:"\e013";}
+.glyphicon-remove:before{content:"\e014";}
+.glyphicon-zoom-in:before{content:"\e015";}
+.glyphicon-zoom-out:before{content:"\e016";}
+.glyphicon-off:before{content:"\e017";}
+.glyphicon-signal:before{content:"\e018";}
+.glyphicon-cog:before{content:"\e019";}
+.glyphicon-trash:before{content:"\e020";}
+.glyphicon-home:before{content:"\e021";}
+.glyphicon-file:before{content:"\e022";}
+.glyphicon-time:before{content:"\e023";}
+.glyphicon-road:before{content:"\e024";}
+.glyphicon-download-alt:before{content:"\e025";}
+.glyphicon-download:before{content:"\e026";}
+.glyphicon-upload:before{content:"\e027";}
+.glyphicon-inbox:before{content:"\e028";}
+.glyphicon-play-circle:before{content:"\e029";}
+.glyphicon-repeat:before{content:"\e030";}
+.glyphicon-refresh:before{content:"\e031";}
+.glyphicon-list-alt:before{content:"\e032";}
+.glyphicon-flag:before{content:"\e034";}
+.glyphicon-headphones:before{content:"\e035";}
+.glyphicon-volume-off:before{content:"\e036";}
+.glyphicon-volume-down:before{content:"\e037";}
+.glyphicon-volume-up:before{content:"\e038";}
+.glyphicon-qrcode:before{content:"\e039";}
+.glyphicon-barcode:before{content:"\e040";}
+.glyphicon-tag:before{content:"\e041";}
+.glyphicon-tags:before{content:"\e042";}
+.glyphicon-book:before{content:"\e043";}
+.glyphicon-print:before{content:"\e045";}
+.glyphicon-font:before{content:"\e047";}
+.glyphicon-bold:before{content:"\e048";}
+.glyphicon-italic:before{content:"\e049";}
+.glyphicon-text-height:before{content:"\e050";}
+.glyphicon-text-width:before{content:"\e051";}
+.glyphicon-align-left:before{content:"\e052";}
+.glyphicon-align-center:before{content:"\e053";}
+.glyphicon-align-right:before{content:"\e054";}
+.glyphicon-align-justify:before{content:"\e055";}
+.glyphicon-list:before{content:"\e056";}
+.glyphicon-indent-left:before{content:"\e057";}
+.glyphicon-indent-right:before{content:"\e058";}
+.glyphicon-facetime-video:before{content:"\e059";}
+.glyphicon-picture:before{content:"\e060";}
+.glyphicon-map-marker:before{content:"\e062";}
+.glyphicon-adjust:before{content:"\e063";}
+.glyphicon-tint:before{content:"\e064";}
+.glyphicon-edit:before{content:"\e065";}
+.glyphicon-share:before{content:"\e066";}
+.glyphicon-check:before{content:"\e067";}
+.glyphicon-move:before{content:"\e068";}
+.glyphicon-step-backward:before{content:"\e069";}
+.glyphicon-fast-backward:before{content:"\e070";}
+.glyphicon-backward:before{content:"\e071";}
+.glyphicon-play:before{content:"\e072";}
+.glyphicon-pause:before{content:"\e073";}
+.glyphicon-stop:before{content:"\e074";}
+.glyphicon-forward:before{content:"\e075";}
+.glyphicon-fast-forward:before{content:"\e076";}
+.glyphicon-step-forward:before{content:"\e077";}
+.glyphicon-eject:before{content:"\e078";}
+.glyphicon-chevron-left:before{content:"\e079";}
+.glyphicon-chevron-right:before{content:"\e080";}
+.glyphicon-plus-sign:before{content:"\e081";}
+.glyphicon-minus-sign:before{content:"\e082";}
+.glyphicon-remove-sign:before{content:"\e083";}
+.glyphicon-ok-sign:before{content:"\e084";}
+.glyphicon-question-sign:before{content:"\e085";}
+.glyphicon-info-sign:before{content:"\e086";}
+.glyphicon-screenshot:before{content:"\e087";}
+.glyphicon-remove-circle:before{content:"\e088";}
+.glyphicon-ok-circle:before{content:"\e089";}
+.glyphicon-ban-circle:before{content:"\e090";}
+.glyphicon-arrow-left:before{content:"\e091";}
+.glyphicon-arrow-right:before{content:"\e092";}
+.glyphicon-arrow-up:before{content:"\e093";}
+.glyphicon-arrow-down:before{content:"\e094";}
+.glyphicon-share-alt:before{content:"\e095";}
+.glyphicon-resize-full:before{content:"\e096";}
+.glyphicon-resize-small:before{content:"\e097";}
+.glyphicon-exclamation-sign:before{content:"\e101";}
+.glyphicon-gift:before{content:"\e102";}
+.glyphicon-leaf:before{content:"\e103";}
+.glyphicon-eye-open:before{content:"\e105";}
+.glyphicon-eye-close:before{content:"\e106";}
+.glyphicon-warning-sign:before{content:"\e107";}
+.glyphicon-plane:before{content:"\e108";}
+.glyphicon-random:before{content:"\e110";}
+.glyphicon-comment:before{content:"\e111";}
+.glyphicon-magnet:before{content:"\e112";}
+.glyphicon-chevron-up:before{content:"\e113";}
+.glyphicon-chevron-down:before{content:"\e114";}
+.glyphicon-retweet:before{content:"\e115";}
+.glyphicon-shopping-cart:before{content:"\e116";}
+.glyphicon-folder-close:before{content:"\e117";}
+.glyphicon-folder-open:before{content:"\e118";}
+.glyphicon-resize-vertical:before{content:"\e119";}
+.glyphicon-resize-horizontal:before{content:"\e120";}
+.glyphicon-hdd:before{content:"\e121";}
+.glyphicon-bullhorn:before{content:"\e122";}
+.glyphicon-certificate:before{content:"\e124";}
+.glyphicon-thumbs-up:before{content:"\e125";}
+.glyphicon-thumbs-down:before{content:"\e126";}
+.glyphicon-hand-right:before{content:"\e127";}
+.glyphicon-hand-left:before{content:"\e128";}
+.glyphicon-hand-up:before{content:"\e129";}
+.glyphicon-hand-down:before{content:"\e130";}
+.glyphicon-circle-arrow-right:before{content:"\e131";}
+.glyphicon-circle-arrow-left:before{content:"\e132";}
+.glyphicon-circle-arrow-up:before{content:"\e133";}
+.glyphicon-circle-arrow-down:before{content:"\e134";}
+.glyphicon-globe:before{content:"\e135";}
+.glyphicon-tasks:before{content:"\e137";}
+.glyphicon-filter:before{content:"\e138";}
+.glyphicon-fullscreen:before{content:"\e140";}
+.glyphicon-dashboard:before{content:"\e141";}
+.glyphicon-heart-empty:before{content:"\e143";}
+.glyphicon-link:before{content:"\e144";}
+.glyphicon-phone:before{content:"\e145";}
+.glyphicon-usd:before{content:"\e148";}
+.glyphicon-gbp:before{content:"\e149";}
+.glyphicon-sort:before{content:"\e150";}
+.glyphicon-sort-by-alphabet:before{content:"\e151";}
+.glyphicon-sort-by-alphabet-alt:before{content:"\e152";}
+.glyphicon-sort-by-order:before{content:"\e153";}
+.glyphicon-sort-by-order-alt:before{content:"\e154";}
+.glyphicon-sort-by-attributes:before{content:"\e155";}
+.glyphicon-sort-by-attributes-alt:before{content:"\e156";}
+.glyphicon-unchecked:before{content:"\e157";}
+.glyphicon-expand:before{content:"\e158";}
+.glyphicon-collapse-down:before{content:"\e159";}
+.glyphicon-collapse-up:before{content:"\e160";}
+.glyphicon-log-in:before{content:"\e161";}
+.glyphicon-flash:before{content:"\e162";}
+.glyphicon-log-out:before{content:"\e163";}
+.glyphicon-new-window:before{content:"\e164";}
+.glyphicon-record:before{content:"\e165";}
+.glyphicon-save:before{content:"\e166";}
+.glyphicon-open:before{content:"\e167";}
+.glyphicon-saved:before{content:"\e168";}
+.glyphicon-import:before{content:"\e169";}
+.glyphicon-export:before{content:"\e170";}
+.glyphicon-send:before{content:"\e171";}
+.glyphicon-floppy-disk:before{content:"\e172";}
+.glyphicon-floppy-saved:before{content:"\e173";}
+.glyphicon-floppy-remove:before{content:"\e174";}
+.glyphicon-floppy-save:before{content:"\e175";}
+.glyphicon-floppy-open:before{content:"\e176";}
+.glyphicon-credit-card:before{content:"\e177";}
+.glyphicon-transfer:before{content:"\e178";}
+.glyphicon-cutlery:before{content:"\e179";}
+.glyphicon-header:before{content:"\e180";}
+.glyphicon-compressed:before{content:"\e181";}
+.glyphicon-earphone:before{content:"\e182";}
+.glyphicon-phone-alt:before{content:"\e183";}
+.glyphicon-tower:before{content:"\e184";}
+.glyphicon-stats:before{content:"\e185";}
+.glyphicon-sd-video:before{content:"\e186";}
+.glyphicon-hd-video:before{content:"\e187";}
+.glyphicon-subtitles:before{content:"\e188";}
+.glyphicon-sound-stereo:before{content:"\e189";}
+.glyphicon-sound-dolby:before{content:"\e190";}
+.glyphicon-sound-5-1:before{content:"\e191";}
+.glyphicon-sound-6-1:before{content:"\e192";}
+.glyphicon-sound-7-1:before{content:"\e193";}
+.glyphicon-copyright-mark:before{content:"\e194";}
+.glyphicon-registration-mark:before{content:"\e195";}
+.glyphicon-cloud-download:before{content:"\e197";}
+.glyphicon-cloud-upload:before{content:"\e198";}
+.glyphicon-tree-conifer:before{content:"\e199";}
+.glyphicon-tree-deciduous:before{content:"\e200";}
+.glyphicon-briefcase:before{content:"\1f4bc";}
+.glyphicon-calendar:before{content:"\1f4c5";}
+.glyphicon-pushpin:before{content:"\1f4cc";}
+.glyphicon-paperclip:before{content:"\1f4ce";}
+.glyphicon-camera:before{content:"\1f4f7";}
+.glyphicon-lock:before{content:"\1f512";}
+.glyphicon-bell:before{content:"\1f514";}
+.glyphicon-bookmark:before{content:"\1f516";}
+.glyphicon-fire:before{content:"\1f525";}
+.glyphicon-wrench:before{content:"\1f527";}
+</style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_465b0ec0526e7484415990a2506365ed" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_465b0ec0526e7484415990a2506365ed = L.map(
+                "map_465b0ec0526e7484415990a2506365ed",
+                {
+                    center: [51.822386666666674, -2.1834533333333335],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 10,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_179f5591eafb24de0fc709cc50437501 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_179f5591eafb24de0fc709cc50437501.addTo(map_465b0ec0526e7484415990a2506365ed);
+        
+    
+            var circle_marker_3a7a707d17f872bead34bcf63d063f1e = L.circleMarker(
+                [51.8884, -2.076],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_465b0ec0526e7484415990a2506365ed);
+        
+    
+        var popup_6734bb0f23a9c44bc8ef6310e3200b45 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_76d8b52537e69aed09e4331e8fe24803 = $(`<div id="html_76d8b52537e69aed09e4331e8fe24803" style="width: 100.0%; height: 100.0%;"><b>Bath Road Gully 12</b><br>Type: Drainage Gully<br>District: Cheltenham<br>Condition: Poor<br>Adoption: Adopted</div>`)[0];
+                popup_6734bb0f23a9c44bc8ef6310e3200b45.setContent(html_76d8b52537e69aed09e4331e8fe24803);
+            
+        
+
+        circle_marker_3a7a707d17f872bead34bcf63d063f1e.bindPopup(popup_6734bb0f23a9c44bc8ef6310e3200b45)
+        ;
+
+        
+    
+    
+            circle_marker_3a7a707d17f872bead34bcf63d063f1e.bindTooltip(
+                `<div>
+                     HA-001
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_82484c228b7dfd0641ddf62e04d76718 = L.circleMarker(
+                [51.9075, -2.0588],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_465b0ec0526e7484415990a2506365ed);
+        
+    
+        var popup_1bf0476f4a742b425dac16f39e58618b = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_d45a41cac9c61ed16253e6a69e31712d = $(`<div id="html_d45a41cac9c61ed16253e6a69e31712d" style="width: 100.0%; height: 100.0%;"><b>Prestbury Culvert N</b><br>Type: Culvert<br>District: Cheltenham<br>Condition: Fair<br>Adoption: Adopted</div>`)[0];
+                popup_1bf0476f4a742b425dac16f39e58618b.setContent(html_d45a41cac9c61ed16253e6a69e31712d);
+            
+        
+
+        circle_marker_82484c228b7dfd0641ddf62e04d76718.bindPopup(popup_1bf0476f4a742b425dac16f39e58618b)
+        ;
+
+        
+    
+    
+            circle_marker_82484c228b7dfd0641ddf62e04d76718.bindTooltip(
+                `<div>
+                     HA-002
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6ebd13e64b224f64144a492f44fd268b = L.circleMarker(
+                [51.8642, -2.221],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_465b0ec0526e7484415990a2506365ed);
+        
+    
+        var popup_deac8f699d399d85ab84cb6303114ff9 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_a35b0977975543991fe76206695454eb = $(`<div id="html_a35b0977975543991fe76206695454eb" style="width: 100.0%; height: 100.0%;"><b>London Rd Barrier</b><br>Type: Safety Barrier<br>District: Gloucester<br>Condition: Good<br>Adoption: Adopted</div>`)[0];
+                popup_deac8f699d399d85ab84cb6303114ff9.setContent(html_a35b0977975543991fe76206695454eb);
+            
+        
+
+        circle_marker_6ebd13e64b224f64144a492f44fd268b.bindPopup(popup_deac8f699d399d85ab84cb6303114ff9)
+        ;
+
+        
+    
+    
+            circle_marker_6ebd13e64b224f64144a492f44fd268b.bindTooltip(
+                `<div>
+                     HA-003
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_445e1f8351c720ae01d29eee7e7849cf = L.circleMarker(
+                [51.83, -2.277],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_465b0ec0526e7484415990a2506365ed);
+        
+    
+        var popup_e8e159981706c49b7fd381402f1c6428 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_c77a352268c00491afc9eb5a8f718a4f = $(`<div id="html_c77a352268c00491afc9eb5a8f718a4f" style="width: 100.0%; height: 100.0%;"><b>Quedgeley Sign Post 7</b><br>Type: Road Sign<br>District: Gloucester<br>Condition: Poor<br>Adoption: Unadopted</div>`)[0];
+                popup_e8e159981706c49b7fd381402f1c6428.setContent(html_c77a352268c00491afc9eb5a8f718a4f);
+            
+        
+
+        circle_marker_445e1f8351c720ae01d29eee7e7849cf.bindPopup(popup_e8e159981706c49b7fd381402f1c6428)
+        ;
+
+        
+    
+    
+            circle_marker_445e1f8351c720ae01d29eee7e7849cf.bindTooltip(
+                `<div>
+                     HA-004
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6fc6cdf2d1630daf06eec1df6c243a3d = L.circleMarker(
+                [51.7447, -2.217],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_465b0ec0526e7484415990a2506365ed);
+        
+    
+        var popup_4b345f6b0e728fb42f9b7e376b39bd83 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_8f14c7d81a4d5bf0a2db8722128c1fb9 = $(`<div id="html_8f14c7d81a4d5bf0a2db8722128c1fb9" style="width: 100.0%; height: 100.0%;"><b>Stroud High St Light</b><br>Type: Street Light<br>District: Stroud<br>Condition: Fair<br>Adoption: Adopted</div>`)[0];
+                popup_4b345f6b0e728fb42f9b7e376b39bd83.setContent(html_8f14c7d81a4d5bf0a2db8722128c1fb9);
+            
+        
+
+        circle_marker_6fc6cdf2d1630daf06eec1df6c243a3d.bindPopup(popup_4b345f6b0e728fb42f9b7e376b39bd83)
+        ;
+
+        
+    
+    
+            circle_marker_6fc6cdf2d1630daf06eec1df6c243a3d.bindTooltip(
+                `<div>
+                     HA-005
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ded30c58b5a725ae8638d2ca2901e470 = L.circleMarker(
+                [51.695, -2.222],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_465b0ec0526e7484415990a2506365ed);
+        
+    
+        var popup_eb500fa85c5a10dd59aaa7ef92f97958 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_d5a03b1d0f166740b2066eccb5f55c25 = $(`<div id="html_d5a03b1d0f166740b2066eccb5f55c25" style="width: 100.0%; height: 100.0%;"><b>Nailsworth Gully 3</b><br>Type: Drainage Gully<br>District: Stroud<br>Condition: Good<br>Adoption: Adopted</div>`)[0];
+                popup_eb500fa85c5a10dd59aaa7ef92f97958.setContent(html_d5a03b1d0f166740b2066eccb5f55c25);
+            
+        
+
+        circle_marker_ded30c58b5a725ae8638d2ca2901e470.bindPopup(popup_eb500fa85c5a10dd59aaa7ef92f97958)
+        ;
+
+        
+    
+    
+            circle_marker_ded30c58b5a725ae8638d2ca2901e470.bindTooltip(
+                `<div>
+                     HA-006
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_86414b14eab81324a2db9e59be6cbd1c = L.circleMarker(
+                [51.719, -1.968],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_465b0ec0526e7484415990a2506365ed);
+        
+    
+        var popup_02616fe22c055f9edc18fe13c271cf76 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_9934d470dc23cf36ac5761571e8977b9 = $(`<div id="html_9934d470dc23cf36ac5761571e8977b9" style="width: 100.0%; height: 100.0%;"><b>Cirencester Culvert E</b><br>Type: Culvert<br>District: Cotswold<br>Condition: Poor<br>Adoption: Pending</div>`)[0];
+                popup_02616fe22c055f9edc18fe13c271cf76.setContent(html_9934d470dc23cf36ac5761571e8977b9);
+            
+        
+
+        circle_marker_86414b14eab81324a2db9e59be6cbd1c.bindPopup(popup_02616fe22c055f9edc18fe13c271cf76)
+        ;
+
+        
+    
+    
+            circle_marker_86414b14eab81324a2db9e59be6cbd1c.bindTooltip(
+                `<div>
+                     HA-007
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a43496837c9f597b2e3321efc525d7ed = L.circleMarker(
+                [51.709, -1.783],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_465b0ec0526e7484415990a2506365ed);
+        
+    
+        var popup_aa83b9edc24894bc85226a620c39963e = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_bf93b317687d4a0d47531ea35f18162c = $(`<div id="html_bf93b317687d4a0d47531ea35f18162c" style="width: 100.0%; height: 100.0%;"><b>Fairford Barrier 2</b><br>Type: Safety Barrier<br>District: Cotswold<br>Condition: Fair<br>Adoption: Adopted</div>`)[0];
+                popup_aa83b9edc24894bc85226a620c39963e.setContent(html_bf93b317687d4a0d47531ea35f18162c);
+            
+        
+
+        circle_marker_a43496837c9f597b2e3321efc525d7ed.bindPopup(popup_aa83b9edc24894bc85226a620c39963e)
+        ;
+
+        
+    
+    
+            circle_marker_a43496837c9f597b2e3321efc525d7ed.bindTooltip(
+                `<div>
+                     HA-008
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_bd87d11b626b60d8d77b0d5fc584dca4 = L.circleMarker(
+                [51.991, -2.16],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_465b0ec0526e7484415990a2506365ed);
+        
+    
+        var popup_10fab315c64a05670f1e158b3f779613 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_7919b953309c23a0341ba70a2774c7d7 = $(`<div id="html_7919b953309c23a0341ba70a2774c7d7" style="width: 100.0%; height: 100.0%;"><b>Tewkesbury Abbey Sign</b><br>Type: Road Sign<br>District: Tewkesbury<br>Condition: Good<br>Adoption: Adopted</div>`)[0];
+                popup_10fab315c64a05670f1e158b3f779613.setContent(html_7919b953309c23a0341ba70a2774c7d7);
+            
+        
+
+        circle_marker_bd87d11b626b60d8d77b0d5fc584dca4.bindPopup(popup_10fab315c64a05670f1e158b3f779613)
+        ;
+
+        
+    
+    
+            circle_marker_bd87d11b626b60d8d77b0d5fc584dca4.bindTooltip(
+                `<div>
+                     HA-009
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a954c63dc9bcd1ae8b2788fedc70ea89 = L.circleMarker(
+                [51.946, -2.064],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_465b0ec0526e7484415990a2506365ed);
+        
+    
+        var popup_ff6831da45924461e15b8426304ebe59 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_e4852e404be18a51c8f03302df27fddb = $(`<div id="html_e4852e404be18a51c8f03302df27fddb" style="width: 100.0%; height: 100.0%;"><b>Bishops Cleeve Gully</b><br>Type: Drainage Gully<br>District: Tewkesbury<br>Condition: Poor<br>Adoption: Unadopted</div>`)[0];
+                popup_ff6831da45924461e15b8426304ebe59.setContent(html_e4852e404be18a51c8f03302df27fddb);
+            
+        
+
+        circle_marker_a954c63dc9bcd1ae8b2788fedc70ea89.bindPopup(popup_ff6831da45924461e15b8426304ebe59)
+        ;
+
+        
+    
+    
+            circle_marker_a954c63dc9bcd1ae8b2788fedc70ea89.bindTooltip(
+                `<div>
+                     HA-010
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b8b9ddef955f06c12e5f28825deeab20 = L.circleMarker(
+                [51.792, -2.616],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_465b0ec0526e7484415990a2506365ed);
+        
+    
+        var popup_55932c58a9a485b5d2f4991629c54535 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_df69daaacf93c26e45bbffddd0e307e2 = $(`<div id="html_df69daaacf93c26e45bbffddd0e307e2" style="width: 100.0%; height: 100.0%;"><b>Coleford High St Light</b><br>Type: Street Light<br>District: Forest of Dean<br>Condition: Fair<br>Adoption: Adopted</div>`)[0];
+                popup_55932c58a9a485b5d2f4991629c54535.setContent(html_df69daaacf93c26e45bbffddd0e307e2);
+            
+        
+
+        circle_marker_b8b9ddef955f06c12e5f28825deeab20.bindPopup(popup_55932c58a9a485b5d2f4991629c54535)
+        ;
+
+        
+    
+    
+            circle_marker_b8b9ddef955f06c12e5f28825deeab20.bindTooltip(
+                `<div>
+                     HA-011
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_323bd415bbcc0938909190f0ffaf036f = L.circleMarker(
+                [51.823, -2.499],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_465b0ec0526e7484415990a2506365ed);
+        
+    
+        var popup_0c6767e03c1710de84b4537feb43cfc5 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_9fe91cd4de20b19b782e21faf2ece54e = $(`<div id="html_9fe91cd4de20b19b782e21faf2ece54e" style="width: 100.0%; height: 100.0%;"><b>Cinderford Culvert S</b><br>Type: Culvert<br>District: Forest of Dean<br>Condition: Good<br>Adoption: Adopted</div>`)[0];
+                popup_0c6767e03c1710de84b4537feb43cfc5.setContent(html_9fe91cd4de20b19b782e21faf2ece54e);
+            
+        
+
+        circle_marker_323bd415bbcc0938909190f0ffaf036f.bindPopup(popup_0c6767e03c1710de84b4537feb43cfc5)
+        ;
+
+        
+    
+    
+            circle_marker_323bd415bbcc0938909190f0ffaf036f.bindTooltip(
+                `<div>
+                     HA-012
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1347cfed6627d5b71484e454d33dd9cb = L.circleMarker(
+                [51.887, -2.047],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_465b0ec0526e7484415990a2506365ed);
+        
+    
+        var popup_e9abb8be5caab7174b315a31c55f3db9 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_f6cf8ee77967bd18de98247e714fdb53 = $(`<div id="html_f6cf8ee77967bd18de98247e714fdb53" style="width: 100.0%; height: 100.0%;"><b>Charlton Kings Barrier</b><br>Type: Safety Barrier<br>District: Cheltenham<br>Condition: Poor<br>Adoption: Pending</div>`)[0];
+                popup_e9abb8be5caab7174b315a31c55f3db9.setContent(html_f6cf8ee77967bd18de98247e714fdb53);
+            
+        
+
+        circle_marker_1347cfed6627d5b71484e454d33dd9cb.bindPopup(popup_e9abb8be5caab7174b315a31c55f3db9)
+        ;
+
+        
+    
+    
+            circle_marker_1347cfed6627d5b71484e454d33dd9cb.bindTooltip(
+                `<div>
+                     HA-013
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7aad2d30e5e4ae0e3575dfab4a169727 = L.circleMarker(
+                [51.856, -2.187],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_465b0ec0526e7484415990a2506365ed);
+        
+    
+        var popup_45b8511719df49c781fa02b22342ede1 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_f99be96550d762ec9bb8b63e430f6fb8 = $(`<div id="html_f99be96550d762ec9bb8b63e430f6fb8" style="width: 100.0%; height: 100.0%;"><b>Hucclecote Sign 4</b><br>Type: Road Sign<br>District: Gloucester<br>Condition: Fair<br>Adoption: Adopted</div>`)[0];
+                popup_45b8511719df49c781fa02b22342ede1.setContent(html_f99be96550d762ec9bb8b63e430f6fb8);
+            
+        
+
+        circle_marker_7aad2d30e5e4ae0e3575dfab4a169727.bindPopup(popup_45b8511719df49c781fa02b22342ede1)
+        ;
+
+        
+    
+    
+            circle_marker_7aad2d30e5e4ae0e3575dfab4a169727.bindTooltip(
+                `<div>
+                     HA-014
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d689d737c15541101c70bdc1d106a735 = L.circleMarker(
+                [51.683, -2.356],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_465b0ec0526e7484415990a2506365ed);
+        
+    
+        var popup_1981e9cc8c9042907f573ff86696858c = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_f31d8947d73a20912b9a16e6b7f8aeb6 = $(`<div id="html_f31d8947d73a20912b9a16e6b7f8aeb6" style="width: 100.0%; height: 100.0%;"><b>Dursley Market Gully</b><br>Type: Drainage Gully<br>District: Stroud<br>Condition: Good<br>Adoption: Adopted</div>`)[0];
+                popup_1981e9cc8c9042907f573ff86696858c.setContent(html_f31d8947d73a20912b9a16e6b7f8aeb6);
+            
+        
+
+        circle_marker_d689d737c15541101c70bdc1d106a735.bindPopup(popup_1981e9cc8c9042907f573ff86696858c)
+        ;
+
+        
+    
+    
+            circle_marker_d689d737c15541101c70bdc1d106a735.bindTooltip(
+                `<div>
+                     HA-015
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+</script>
+</html>
